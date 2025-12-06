@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guilherme Mota Design Gráfico — Serviços</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="description" content="Serviços de design gráfico por Guilherme Mota." />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">Guilherme Mota Design Gráfico</h1>
+      <nav class="main-nav">
+        <a href="#sobre">Sobre</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <h2>Serviços profissionais para sua necessidade</h2>
+        <p>
+          Transformo ideias em designs marcantes. Sou especialista em criação de 
+          logotipos profissionais, artes para camisetas de eventos, posts criativos 
+          para Instagram e material visual para divulgação de festas.
+          Meu diferencial é unir identidade, criatividade e estratégia, entregando 
+          artes que comunicam, se destacam e conectam seu público à sua marca.
+        </p>
+        <a class="btn" href="#contato">Peça um orçamento</a>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="container section">
+      <h3>Sobre</h3>
+      <p>
+        Sou Guilherme Mota, e há 2 anos transformo sonhos em realidade por meio da arte gráfica.
+        Cada projeto que crio carrega propósito, criatividade e identidade — porque meu trabalho
+        vai além de desenhar: é dar vida às ideias e criar conexões visuais que marcam.
+      </p>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="container section">
+      <h3>Serviços</h3>
+
+      <div class="card" style="
+          padding: 40px;
+          border-radius: 20px;
+          background: #fff;
+          box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+          text-align: center;
+          max-width: 700px;
+          margin: 0 auto;
+      ">
+          <p style="font-size: 18px; color: #555; margin-bottom: 25px; line-height: 1.6;">
+            Descubra todos os serviços oferecidos, incluindo logotipos, artes para Instagram,
+            estampas para camisetas, banners, cartões de visita e muito mais.
+          </p>
+
+          <a href="servicos.html" style="
+              display: inline-block;
+              padding: 14px 28px;
+              background: #111;
+              color: white;
+              text-decoration: none;
+              border-radius: 12px;
+              font-size: 18px;
+              transition: 0.3s;
+          ">
+              👉 Clique aqui para ver nossos serviços
+          </a>
+      </div>
+
+    </section>
+
+
+    <!-- GALERIA -->
+    <section id="galeria" class="container section">
+      <h3>Galeria de Artes</h3>
+
+      <div class="galeria-grid">
+        <img src="img/arte1.jpeg" alt="Arte 1">
+        <img src="img/arte2.jpeg" alt="Arte 2">
+        <img src="img/arte3.jpeg" alt="Arte 3">
+        <img src="img/arte4.jpeg" alt="Arte 4">
+        <img src="img/arte5.jpeg" alt="Arte 5">
+        <img src="img/arte6.jpeg" alt="Arte 6">
+      </div>
+    </section>
+
+    <!-- MODAL (LIGHTBOX) -->
+    <div class="lightbox" id="lightbox">
+      <span class="lightbox-close">&times;</span>
+      <img class="lightbox-content" id="lightbox-img">
+
+      <span class="lightbox-prev">&#10094;</span>
+      <span class="lightbox-next">&#10095;</span>
+    </div>
+
+    <!-- CONTATO -->
+    <section id="contato" class="container section">
+      <h3>Contato</h3>
+      <p>
+        Telefone: (79) 98845-3219<br>
+        WhatsApp: (79) 98845-3219<br>
+        Email: guilhermemota@gmail.com
+      </p>
+
+      <form class="contact-form" action="#" method="post" onsubmit="alert('Obrigado! Entraremos em contato.'); return false;">
+        <label>
+          Nome
+          <input type="text" name="nome" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Mensagem
+          <textarea name="mensagem" rows="4" required></textarea>
+        </label>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="ano"></span> Guilherme Mota Santos — Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- GALERIA + LIGHTBOX SCRIPT CORRIGIDO -->
+  <script>
+    const images = document.querySelectorAll('.galeria-grid img');
+    const modal = document.getElementById('lightbox');
+    const modalImg = document.getElementById('lightbox-img');
+    const btnPrev = document.querySelector('.lightbox-prev');
+    const btnNext = document.querySelector('.lightbox-next');
+    const btnClose = document.querySelector('.lightbox-close');
+
+    let currentIndex = 0;
+
+    images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        currentIndex = index;
+        openModal();
+      });
+    });
+
+    function openModal() {
+      modal.style.display = "flex";
+      modalImg.src = images[currentIndex].src;
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    btnClose.addEventListener("click", closeModal);
+
+    btnPrev.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      modalImg.src = images[currentIndex].src;
+    });
+
+    btnNext.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      modalImg.src = images[currentIndex].src;
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (modal.style.display === "flex") {
+        if (e.key === "ArrowRight") btnNext.click();
+        if (e.key === "ArrowLeft") btnPrev.click();
+        if (e.key === "Escape") closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
